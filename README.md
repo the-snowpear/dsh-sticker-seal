@@ -58,14 +58,17 @@ node tools/verify-prompt.mjs --latest   # 在线：真实会话里贴纸有没�
 
 ```
 dsh-sticker-seal/
-├─ package.json        name=dsh-sticker-seal, dsh.bundle.patch → cordis.patch.yml
-├─ cordis.patch.yml     声明 preset-sticker-seal（20 个 plugin 行）
+├─ package.json        name=dsh-sticker-seal, dsh.bundle.patch → cordis.patch.yml (engines: dsh >=0.2.2-rc.1)
+├─ cordis.patch.yml     声明 preset-sticker-seal（与 DSH 0.2.2 最新标准预置对齐）
 ├─ lib/index.js         读文本 + 注册 3 个段落 + 结构自检
 ├─ injection/
 │  ├─ prefix.md         贴纸 A
 │  └─ suffix.md         贴纸 B
+├─ locale/
+│  ├─ zh.json           插件管理器中文展示
+│  └─ en.json           插件管理器英文展示
 └─ tools/
-   ├─ dry-assembly.mjs  离线假组装
+   ├─ dry-assembly.mjs  离线假组装（支持 DSH 0.2.2 段落）
    ├─ footprint.mjs     体积：任意 OpenAI 兼容线路实测
    └─ verify-prompt.mjs 在线会话断言
 ```
