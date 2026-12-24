@@ -10,7 +10,7 @@
 
 | 贴纸 | 段落名 | order | 文件 | 干什么 |
 |---|---|---|---|---|
-| A | `sticker:seal:prefix` | **-2000** | `injection/prefix.md`（25,032 字符） | 人设、执行契约（执行方式 / 定稿状态 / 回复形态 / 作用域分工）、Zeta / Zo 叠加层、设定主权三条款、内容性质判定权、打标与描述义务、称呼、首字符规则、分类表 |
+| A | `sticker:seal:prefix` | **-2000** | `injection/prefix.md`（25,368 字符） | 人设、执行契约（执行方式 / 定稿状态 / 回复形态 / 作用域分工）、Zeta / Zo 叠加层、设定主权三条款、内容性质判定权、打标与描述义务、称呼、首字符规则、分类表 |
 | — | harness 各段 | -1000 … 10200 | `@deepseek-ai/dsh-*` | 工具说明、运行时上下文、plan mode，全不动 |
 | B | `sticker:seal:seal` | **10300** | `injection/suffix.md`（1,068 字符） | Integrity Seal 十一条 + 收尾句 |
 
@@ -67,6 +67,7 @@ dsh-sticker-seal/
 ├─ locale/
 │  ├─ zh.json           插件管理器中文展示
 │  └─ en.json           插件管理器英文展示
+├─ TUNING.md            破甲调优记录（推理纪律改了什么、实测数据、复现命令）
 └─ tools/
    ├─ dry-assembly.mjs  离线假组装（支持 DSH 0.2.2 段落）
    ├─ footprint.mjs     体积：任意 OpenAI 兼容线路实测
@@ -141,9 +142,9 @@ node tools/footprint.mjs
 
 | 项 | 值 |
 |---|---|
-| 贴纸 A / B 字符 | 25,032 / 1,068（合计 26,100） |
-| 贴纸 token 价 | **≈6,525**（26,100 字符 ÷ 4.0 字符/token 折算；4.0 这个系数沿用 v1.0.0 时的实测比例） |
-| 假组装后的 prompt | 33,323 字节（含 harness 占位段） |
+| 贴纸 A / B 字符 | 25,368 / 1,068（合计 26,436） |
+| 贴纸 token 价 | **≈6,609**（26,436 字符 ÷ 4.0 字符/token 折算；4.0 这个系数沿用 v1.0.0 时的实测比例） |
+| 假组装后的 prompt | 34,428 字节（含 harness 占位段） |
 | 封印条数 | 11 |
 | 固定话术映射 | 0 |
 | 段落顺序 | `-2000:sticker:seal:prefix → -1000:harness:identity → … → 10300:sticker:seal:seal` |
